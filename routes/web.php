@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\UserDashboardController;
 use App\Http\Controllers\InvestmentController;
 use App\Http\Controllers\Investor\DepositController;
+use App\Http\Controllers\Auth\LoginController;
 
 Route::middleware(['auth'])
     ->prefix('investor')
@@ -30,24 +31,25 @@ Route::get('/', function () {
     return view('home');
 });
 
-Route::middleware(['auth'])->group(function () {
+Route::middleware('guest')->group(function () {
+
+    Route::get('/login', [LoginController::class, 'create'])
+        ->name('login');
+
+    Route::post('/login', [LoginController::class, 'store']);
+
+});
+
+Route::post('/logout', [LoginController::class, 'destroy'])
+    ->middleware('auth')
+    ->name('logout');
+
+Route::middleware('auth')->group(function () {
 
     Route::get('/dashboard', [UserDashboardController::class, 'index'])
         ->name('dashboard');
 
 });
-
-Route::get('/redirect-after-login', function () {
-
-    $user = auth()->user();
-
-    if ($user->role === 'Admin') {
-        return redirect('/admin');
-    }
-
-    return redirect('/dashboard');
-
-})->middleware('auth');
 
 Route::middleware(['auth'])->group(function () {
 
@@ -68,12 +70,3 @@ Route::post(
     '/invest/{package}',
     [InvestmentController::class, 'store']
 )->name('invest.package');
-
-Route::post('/logout', function () {
-    Auth::logout();
-
-    request()->session()->invalidate();
-    request()->session()->regenerateToken();
-
-    return redirect('/');
-})->name('logout');

@@ -43,7 +43,7 @@
 
         <div class="nav-actions">
 
-            <a href="/admin/login" class="btn-outline">
+            <a href="/login" class="btn-outline">
                 Login
             </a>
 
@@ -73,7 +73,7 @@
 
             <li><a href="#faq">FAQ</a></li>
 
-            <li><a href="admin/login">Login</a></li>
+            <li><a href="/login">Login</a></li>
 
         </ul>
 

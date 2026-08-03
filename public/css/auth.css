@@ -1,0 +1,2026 @@
+/*=========================================================
+INVEXORITE WEALTH
+AUTHENTICATION
+Section 1
+Global • Layout • Background • Hero
+=========================================================*/
+
+/*=========================================================
+ROOT VARIABLES
+=========================================================*/
+
+:root{
+
+    --primary:#2E7D32;
+    --primary-dark:#1B5E20;
+
+    --secondary:#F4B400;
+    --accent:#FF9800;
+
+    --white:#FFFFFF;
+
+    --background:#F5FBF6;
+
+    --card:rgba(255,255,255,.78);
+
+    --text:#183A1D;
+
+    --muted:#64748B;
+
+    --border:rgba(255,255,255,.45);
+
+    --shadow-sm:
+        0 12px 25px rgba(0,0,0,.08);
+
+    --shadow:
+        0 25px 60px rgba(0,0,0,.12);
+
+    --shadow-lg:
+        0 35px 80px rgba(0,0,0,.18);
+
+    --radius:30px;
+
+    --transition:.35s ease;
+
+}
+
+/*=========================================================
+RESET
+=========================================================*/
+
+*{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:var(--background);
+
+    color:var(--text);
+
+    overflow-x:hidden;
+
+    min-height:100vh;
+
+}
+
+img{
+
+    display:block;
+
+    max-width:100%;
+
+}
+
+a{
+
+    text-decoration:none;
+
+    color:inherit;
+
+}
+
+button{
+
+    cursor:pointer;
+
+    font-family:inherit;
+
+}
+
+/*=========================================================
+PAGE
+=========================================================*/
+
+.auth-page{
+
+    position:relative;
+
+    min-height:100vh;
+
+    overflow:hidden;
+
+}
+
+/*=========================================================
+BACKGROUND
+=========================================================*/
+
+.auth-background{
+
+    position:absolute;
+
+    inset:0;
+
+    overflow:hidden;
+
+    z-index:0;
+
+}
+
+.gradient{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            #EAF8EB,
+
+            #FDFCF6,
+
+            #EAF8EB
+
+        );
+
+    animation:
+
+        gradientMove
+
+        15s ease infinite;
+
+}
+
+/*=========================================================
+BACKGROUND CIRCLES
+=========================================================*/
+
+.auth-background::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:700px;
+
+    height:700px;
+
+    border-radius:50%;
+
+    background:
+
+        rgba(46,125,50,.08);
+
+    top:-300px;
+
+    right:-250px;
+
+}
+
+.auth-background::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:550px;
+
+    height:550px;
+
+    border-radius:50%;
+
+    background:
+
+        rgba(244,180,0,.10);
+
+    bottom:-220px;
+
+    left:-180px;
+
+}
+
+/*=========================================================
+FLOATING EGGS
+=========================================================*/
+
+.floating-egg{
+
+    position:absolute;
+
+    font-size:42px;
+
+    opacity:.18;
+
+    animation:
+
+        eggFloat
+
+        8s ease-in-out infinite;
+
+}
+
+.egg1{
+
+    top:12%;
+
+    left:12%;
+
+}
+
+.egg2{
+
+    top:25%;
+
+    right:15%;
+
+    animation-delay:2s;
+
+}
+
+.egg3{
+
+    bottom:22%;
+
+    left:20%;
+
+    animation-delay:4s;
+
+}
+
+.egg4{
+
+    bottom:10%;
+
+    right:10%;
+
+    animation-delay:6s;
+
+}
+
+/*=========================================================
+MAIN CONTAINER
+=========================================================*/
+
+.auth-container{
+
+    position:relative;
+
+    z-index:5;
+
+    width:min(1400px,94%);
+
+    margin:auto;
+
+    min-height:100vh;
+
+    display:grid;
+
+    grid-template-columns:1.15fr .85fr;
+
+    gap:60px;
+
+    align-items:center;
+
+}
+
+/*=========================================================
+LEFT PANEL
+=========================================================*/
+
+.auth-left{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    padding:60px 0;
+
+}
+
+.logo{
+
+    width:170px;
+
+    margin-bottom:35px;
+
+}
+
+.badge{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    width:max-content;
+
+    padding:12px 24px;
+
+    border-radius:50px;
+
+    background:#E8F5E9;
+
+    color:var(--primary);
+
+    font-weight:600;
+
+    margin-bottom:25px;
+
+}
+
+.auth-left h1{
+
+    font-size:60px;
+
+    font-weight:800;
+
+    line-height:1.1;
+
+    margin-bottom:25px;
+
+}
+
+.auth-left p{
+
+    max-width:620px;
+
+    font-size:18px;
+
+    color:var(--muted);
+
+    margin-bottom:40px;
+
+}
+
+/*=========================================================
+HERO HEN
+=========================================================*/
+
+.hero-hen{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin-bottom:45px;
+
+}
+
+.hero-hen img{
+
+    width:340px;
+
+    filter:
+
+        drop-shadow(
+
+            0 25px 40px rgba(0,0,0,.18)
+
+        );
+
+    animation:
+
+        henFloat
+
+        6s ease-in-out infinite;
+
+}
+
+/*=========================================================
+FARM PREVIEW
+=========================================================*/
+
+.farm-preview{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:20px;
+
+}
+
+.preview-card{
+
+    background:
+
+        rgba(255,255,255,.75);
+
+    backdrop-filter:
+
+        blur(15px);
+
+    border:
+
+        1px solid rgba(255,255,255,.35);
+
+    border-radius:24px;
+
+    padding:22px;
+
+    box-shadow:var(--shadow-sm);
+
+    transition:var(--transition);
+
+}
+
+.preview-card:hover{
+
+    transform:translateY(-6px);
+
+}
+
+.preview-card span{
+
+    display:block;
+
+    color:var(--muted);
+
+    margin-bottom:10px;
+
+    font-size:14px;
+
+}
+
+.preview-card strong{
+
+    font-size:34px;
+
+    color:var(--primary);
+
+}
+
+/*=========================================================
+RIGHT PANEL
+=========================================================*/
+
+.auth-right{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+/*=========================================================
+SECTION 2
+LOGIN CARD • FORM • INPUTS • BUTTONS
+=========================================================*/
+
+/*=========================================================
+LOGIN CARD
+=========================================================*/
+
+.login-card{
+
+    width:100%;
+    max-width:520px;
+
+    background:rgba(255,255,255,.78);
+
+    backdrop-filter:blur(25px);
+    -webkit-backdrop-filter:blur(25px);
+
+    border:1px solid rgba(255,255,255,.45);
+
+    border-radius:36px;
+
+    padding:50px;
+
+    box-shadow:var(--shadow-lg);
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.login-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:8px;
+
+    background:linear-gradient(
+        90deg,
+        var(--primary),
+        var(--secondary),
+        var(--accent)
+    );
+
+}
+
+.card-header{
+
+    text-align:center;
+
+    margin-bottom:35px;
+
+}
+
+.card-header h2{
+
+    font-size:40px;
+
+    color:var(--text);
+
+    margin-bottom:10px;
+
+    font-weight:800;
+
+}
+
+.card-header p{
+
+    color:var(--muted);
+
+    font-size:15px;
+
+}
+
+/*=========================================================
+FORM
+=========================================================*/
+
+form{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:24px;
+
+}
+
+.form-group{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.form-group label{
+
+    margin-bottom:10px;
+
+    font-weight:600;
+
+    color:var(--text);
+
+}
+
+/*=========================================================
+INPUT GROUP
+=========================================================*/
+
+.input-group{
+
+    position:relative;
+
+    display:flex;
+
+    align-items:center;
+
+}
+
+.input-group i{
+
+    position:absolute;
+
+    left:20px;
+
+    color:var(--primary);
+
+    font-size:18px;
+
+}
+
+.input-group input{
+
+    width:100%;
+
+    height:60px;
+
+    border-radius:50px;
+
+    border:2px solid transparent;
+
+    background:#F8FBF8;
+
+    padding-left:58px;
+
+    padding-right:58px;
+
+    font-size:15px;
+
+    transition:var(--transition);
+
+    outline:none;
+
+}
+
+.input-group input::placeholder{
+
+    color:#94A3B8;
+
+}
+
+.input-group input:focus{
+
+    background:white;
+
+    border-color:var(--primary);
+
+    box-shadow:
+
+        0 0 0 4px rgba(46,125,50,.08);
+
+}
+
+/*=========================================================
+SHOW PASSWORD
+=========================================================*/
+
+.toggle-password{
+
+    position:absolute;
+
+    right:18px;
+
+    background:none;
+
+    border:none;
+
+    color:#64748B;
+
+    width:40px;
+
+    height:40px;
+
+    border-radius:50%;
+
+    transition:.3s;
+
+}
+
+.toggle-password:hover{
+
+    background:#F3F4F6;
+
+    color:var(--primary);
+
+}
+
+/*=========================================================
+ERRORS
+=========================================================*/
+
+.form-group small{
+
+    margin-top:8px;
+
+    color:#E53935;
+
+    font-size:13px;
+
+}
+
+/*=========================================================
+LOGIN OPTIONS
+=========================================================*/
+
+.login-options{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:20px;
+
+    font-size:14px;
+
+}
+
+.login-options label{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    cursor:pointer;
+
+}
+
+.login-options input{
+
+    accent-color:var(--primary);
+
+}
+
+.login-options a{
+
+    color:var(--primary);
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.login-options a:hover{
+
+    color:var(--primary-dark);
+
+}
+
+/*=========================================================
+PRIMARY BUTTON
+=========================================================*/
+
+.btn-login{
+
+    width:100%;
+
+    height:60px;
+
+    border:none;
+
+    border-radius:60px;
+
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        #43A047
+    );
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:700;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:12px;
+
+    transition:.35s;
+
+}
+
+.btn-login:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+
+        0 20px 35px rgba(46,125,50,.25);
+
+}
+
+.btn-login:active{
+
+    transform:scale(.98);
+
+}
+
+/*=========================================================
+DIVIDER
+=========================================================*/
+
+.divider{
+
+    display:flex;
+
+    align-items:center;
+
+    margin:35px 0;
+
+}
+
+.divider::before,
+
+.divider::after{
+
+    content:"";
+
+    flex:1;
+
+    height:1px;
+
+    background:#E5E7EB;
+
+}
+
+.divider span{
+
+    margin:0 18px;
+
+    color:#94A3B8;
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+/*=========================================================
+REGISTER BUTTON
+=========================================================*/
+
+.btn-register{
+
+    width:100%;
+
+    height:60px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:10px;
+
+    border-radius:60px;
+
+    border:2px solid var(--primary);
+
+    color:var(--primary);
+
+    font-weight:700;
+
+    transition:.35s;
+
+}
+
+.btn-register:hover{
+
+    background:var(--primary);
+
+    color:white;
+
+}
+
+/*=========================================================
+SECURITY FOOTER
+=========================================================*/
+
+.secure-footer{
+
+    margin-top:35px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    gap:15px;
+
+    border-top:1px solid rgba(0,0,0,.06);
+
+    padding-top:20px;
+
+    font-size:13px;
+
+    color:var(--muted);
+
+}
+
+/*=========================================================
+LOADING STATE
+=========================================================*/
+
+.btn-login.loading{
+
+    pointer-events:none;
+
+    opacity:.8;
+
+}
+
+.btn-login.loading::after{
+
+    content:"";
+
+    width:18px;
+
+    height:18px;
+
+    border:2px solid rgba(255,255,255,.35);
+
+    border-top:2px solid white;
+
+    border-radius:50%;
+
+    animation:spin .8s linear infinite;
+
+    margin-left:10px;
+
+}
+
+/*=========================================================
+FOCUS ACCESSIBILITY
+=========================================================*/
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible{
+
+    outline:3px solid rgba(46,125,50,.25);
+
+    outline-offset:3px;
+
+}
+
+/*=========================================================
+SECTION 3
+ANIMATIONS • GLASS EFFECTS • MICRO INTERACTIONS
+=========================================================*/
+
+/*=========================================================
+ENTRANCE ANIMATIONS
+=========================================================*/
+
+.auth-left{
+
+    animation:slideInLeft .8s ease;
+
+}
+
+.auth-right{
+
+    animation:slideInRight .8s ease;
+
+}
+
+.login-card{
+
+    animation:fadeUp .8s ease;
+
+}
+
+/*=========================================================
+HERO HEN
+=========================================================*/
+
+.hero-hen{
+
+    position:relative;
+
+}
+
+.hero-hen::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:240px;
+
+    height:35px;
+
+    bottom:-10px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    background:rgba(0,0,0,.12);
+
+    border-radius:50%;
+
+    filter:blur(12px);
+
+    animation:shadowFloat 6s ease-in-out infinite;
+
+}
+
+.hero-hen img{
+
+    transition:transform .35s ease;
+
+}
+
+.hero-hen:hover img{
+
+    transform:scale(1.04);
+
+}
+
+/*=========================================================
+GLASS SHIMMER
+=========================================================*/
+
+.login-card::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-120%;
+
+    width:60%;
+
+    height:100%;
+
+    background:
+
+        linear-gradient(
+
+            90deg,
+
+            transparent,
+
+            rgba(255,255,255,.30),
+
+            transparent
+
+        );
+
+    transform:skewX(-25deg);
+
+    animation:glassShimmer 8s linear infinite;
+
+}
+
+/*=========================================================
+PREVIEW CARDS
+=========================================================*/
+
+.preview-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.preview-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    top:0;
+
+    width:5px;
+
+    height:100%;
+
+    background:
+
+        linear-gradient(
+
+            var(--primary),
+
+            var(--secondary)
+
+        );
+
+}
+
+.preview-card:hover{
+
+    background:white;
+
+}
+
+/*=========================================================
+BUTTON EFFECTS
+=========================================================*/
+
+.btn-login{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.btn-login::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:-100%;
+
+    top:0;
+
+    width:100%;
+
+    height:100%;
+
+    background:
+
+        linear-gradient(
+
+            90deg,
+
+            transparent,
+
+            rgba(255,255,255,.35),
+
+            transparent
+
+        );
+
+    transition:.5s;
+
+}
+
+.btn-login:hover::before{
+
+    left:100%;
+
+}
+
+.btn-register{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.btn-register::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:0;
+
+    height:100%;
+
+    left:0;
+
+    top:0;
+
+    background:var(--primary);
+
+    z-index:-1;
+
+    transition:.35s;
+
+}
+
+.btn-register:hover::before{
+
+    width:100%;
+
+}
+
+/*=========================================================
+INPUT ANIMATIONS
+=========================================================*/
+
+.input-group{
+
+    transition:.3s;
+
+}
+
+.input-group:focus-within{
+
+    transform:translateY(-2px);
+
+}
+
+.input-group input{
+
+    transition:
+
+        border-color .3s,
+
+        box-shadow .3s,
+
+        background .3s;
+
+}
+
+/*=========================================================
+PASSWORD STRENGTH
+=========================================================*/
+
+.password-strength{
+
+    margin-top:12px;
+
+    height:6px;
+
+    border-radius:10px;
+
+    background:#EEF2F3;
+
+    overflow:hidden;
+
+}
+
+.password-strength span{
+
+    display:block;
+
+    width:0;
+
+    height:100%;
+
+    border-radius:10px;
+
+    transition:.35s;
+
+}
+
+.password-strength.weak span{
+
+    width:30%;
+
+    background:#EF4444;
+
+}
+
+.password-strength.medium span{
+
+    width:65%;
+
+    background:#F59E0B;
+
+}
+
+.password-strength.strong span{
+
+    width:100%;
+
+    background:#22C55E;
+
+}
+
+/*=========================================================
+TOAST
+=========================================================*/
+
+.toast{
+
+    position:fixed;
+
+    right:30px;
+
+    top:30px;
+
+    background:#183A1D;
+
+    color:white;
+
+    padding:18px 24px;
+
+    border-radius:18px;
+
+    box-shadow:var(--shadow);
+
+    opacity:0;
+
+    transform:translateY(-20px);
+
+    transition:.35s;
+
+    z-index:9999;
+
+}
+
+.toast.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+/*=========================================================
+LOADER
+=========================================================*/
+
+.spinner{
+
+    width:18px;
+
+    height:18px;
+
+    border-radius:50%;
+
+    border:2px solid rgba(255,255,255,.3);
+
+    border-top:2px solid white;
+
+    animation:spin .8s linear infinite;
+
+}
+
+/*=========================================================
+ANIMATIONS
+=========================================================*/
+
+@keyframes slideInLeft{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(-60px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+
+@keyframes slideInRight{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(60px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+@keyframes eggFloat{
+
+    0%{
+
+        transform:translateY(0) rotate(0deg);
+
+    }
+
+    50%{
+
+        transform:translateY(-18px) rotate(8deg);
+
+    }
+
+    100%{
+
+        transform:translateY(0) rotate(0deg);
+
+    }
+
+}
+
+@keyframes henFloat{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-12px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+@keyframes shadowFloat{
+
+    0%{
+
+        transform:translateX(-50%) scale(.9);
+
+        opacity:.25;
+
+    }
+
+    50%{
+
+        transform:translateX(-50%) scale(1.1);
+
+        opacity:.12;
+
+    }
+
+    100%{
+
+        transform:translateX(-50%) scale(.9);
+
+        opacity:.25;
+
+    }
+
+}
+
+@keyframes glassShimmer{
+
+    0%{
+
+        left:-120%;
+
+    }
+
+    100%{
+
+        left:140%;
+
+    }
+
+}
+
+@keyframes gradientMove{
+
+    0%{
+
+        background-position:0% 50%;
+
+    }
+
+    50%{
+
+        background-position:100% 50%;
+
+    }
+
+    100%{
+
+        background-position:0% 50%;
+
+    }
+
+}
+
+@keyframes spin{
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+/*=========================================================
+SECTION 4
+RESPONSIVE • UTILITIES • FINAL POLISH
+=========================================================*/
+
+
+/*=========================================================
+LARGE LAPTOPS
+=========================================================*/
+
+@media (max-width: 1400px){
+
+    .auth-container{
+
+        width:min(1200px,94%);
+
+        gap:40px;
+
+    }
+
+    .auth-left h1{
+
+        font-size:52px;
+
+    }
+
+    .hero-hen img{
+
+        width:300px;
+
+    }
+
+}
+
+
+/*=========================================================
+TABLETS
+=========================================================*/
+
+@media (max-width:1100px){
+
+    .auth-container{
+
+        grid-template-columns:1fr;
+
+        gap:40px;
+
+        padding:50px 0;
+
+    }
+
+    .auth-left{
+
+        text-align:center;
+
+        align-items:center;
+
+        padding-bottom:0;
+
+    }
+
+    .auth-left p{
+
+        max-width:700px;
+
+    }
+
+    .hero-hen{
+
+        margin-bottom:35px;
+
+    }
+
+    .farm-preview{
+
+        width:100%;
+
+        max-width:700px;
+
+    }
+
+    .auth-right{
+
+        width:100%;
+
+    }
+
+    .login-card{
+
+        max-width:650px;
+
+        margin:auto;
+
+    }
+
+}
+
+
+/*=========================================================
+MOBILE
+=========================================================*/
+
+@media (max-width:768px){
+
+    .auth-container{
+
+        width:92%;
+
+        padding:30px 0 50px;
+
+    }
+
+    .auth-left{
+
+        order:2;
+
+    }
+
+    .auth-right{
+
+        order:1;
+
+    }
+
+    .logo{
+
+        width:140px;
+
+        margin:auto auto 30px;
+
+    }
+
+    .badge{
+
+        margin:auto auto 25px;
+
+    }
+
+    .auth-left h1{
+
+        font-size:38px;
+
+        text-align:center;
+
+    }
+
+    .auth-left p{
+
+        text-align:center;
+
+        font-size:16px;
+
+    }
+
+    .hero-hen img{
+
+        width:220px;
+
+    }
+
+    .farm-preview{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .preview-card{
+
+        text-align:center;
+
+    }
+
+    .login-card{
+
+        padding:35px 25px;
+
+        border-radius:26px;
+
+    }
+
+    .card-header h2{
+
+        font-size:30px;
+
+    }
+
+    .form-group{
+
+        margin-bottom:18px;
+
+    }
+
+    .input-group input{
+
+        height:56px;
+
+    }
+
+    .btn-login,
+
+    .btn-register{
+
+        height:56px;
+
+    }
+
+    .login-options{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:12px;
+
+    }
+
+    .secure-footer{
+
+        flex-direction:column;
+
+        align-items:center;
+
+        text-align:center;
+
+        gap:10px;
+
+    }
+
+}
+
+
+/*=========================================================
+SMALL PHONES
+=========================================================*/
+
+@media (max-width:480px){
+
+    .auth-left h1{
+
+        font-size:30px;
+
+    }
+
+    .card-header h2{
+
+        font-size:26px;
+
+    }
+
+    .hero-hen img{
+
+        width:180px;
+
+    }
+
+    .preview-card strong{
+
+        font-size:28px;
+
+    }
+
+    .login-card{
+
+        padding:25px 18px;
+
+    }
+
+    .badge{
+
+        font-size:13px;
+
+        padding:10px 18px;
+
+    }
+
+}
+
+
+/*=========================================================
+LANDSCAPE PHONES
+=========================================================*/
+
+@media (max-height:700px) and (orientation:landscape){
+
+    .auth-container{
+
+        padding:30px 0;
+
+    }
+
+    .hero-hen{
+
+        display:none;
+
+    }
+
+    .farm-preview{
+
+        grid-template-columns:repeat(3,1fr);
+
+    }
+
+}
+
+
+/*=========================================================
+UTILITY CLASSES
+=========================================================*/
+
+.text-center{
+
+    text-align:center;
+
+}
+
+.mt-10{
+
+    margin-top:10px;
+
+}
+
+.mt-20{
+
+    margin-top:20px;
+
+}
+
+.mt-30{
+
+    margin-top:30px;
+
+}
+
+.mb-10{
+
+    margin-bottom:10px;
+
+}
+
+.mb-20{
+
+    margin-bottom:20px;
+
+}
+
+.mb-30{
+
+    margin-bottom:30px;
+
+}
+
+.hidden{
+
+    display:none !important;
+
+}
+
+.flex{
+
+    display:flex;
+
+}
+
+.justify-between{
+
+    justify-content:space-between;
+
+}
+
+.align-center{
+
+    align-items:center;
+
+}
+
+.w-100{
+
+    width:100%;
+
+}
+
+
+/*=========================================================
+SELECTION
+=========================================================*/
+
+::selection{
+
+    background:var(--primary);
+
+    color:white;
+
+}
+
+
+/*=========================================================
+SCROLLBAR
+=========================================================*/
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#EEF4EF;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:var(--primary);
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:var(--primary-dark);
+
+}
+
+
+/*=========================================================
+PLACEHOLDER
+=========================================================*/
+
+input::placeholder{
+
+    color:#9CA3AF;
+
+}
+
+
+/*=========================================================
+DISABLED
+=========================================================*/
+
+button:disabled{
+
+    cursor:not-allowed;
+
+    opacity:.7;
+
+}
+
+
+/*=========================================================
+PRINT
+=========================================================*/
+
+@media print{
+
+    .auth-background,
+
+    .floating-egg,
+
+    .hero-hen,
+
+    .farm-preview{
+
+        display:none;
+
+    }
+
+}
+
+
+/*=========================================================
+READY FOR DARK MODE
+=========================================================*/
+
+body.dark{
+
+    --background:#0F172A;
+
+    --card:rgba(30,41,59,.85);
+
+    --text:#F8FAFC;
+
+    --muted:#CBD5E1;
+
+}
+
+
+/*=========================================================
+END OF AUTH STYLESHEET
+=========================================================*/
