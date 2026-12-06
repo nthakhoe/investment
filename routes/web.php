@@ -62,7 +62,7 @@ Route::middleware(['auth'])->group(function () {
         return app(
             \App\Http\Controllers\UserDashboardController::class
         )->index();
-    });
+    })->name('dashboard');
 
 });
 
